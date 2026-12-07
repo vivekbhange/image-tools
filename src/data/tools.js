@@ -7,7 +7,7 @@ import { SIZE_GROUP, SIZE_PRESETS } from './size-presets.js';
 export const SITE = {
   name: 'Image Tools',
   origin: 'https://img.vivekbhange.tech',
-  repo: 'https://github.com/vivekbhange-hub/image-tools',
+  repo: 'https://github.com/vivekbhange/image-tools',
   author: 'Vivek Bhange',
   authorUrl: 'https://vivekbhange.tech',
   hub: 'https://vivekbhange.tech/tools/img/',
