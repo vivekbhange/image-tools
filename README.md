@@ -39,7 +39,7 @@ Compress, resize, crop, rotate and convert images, make favicons and remove EXIF
 | WebP | libwebp via `@jsquash/webp` 1.5.0 | Apache-2.0 (libwebp: BSD) | 280-345 KB |
 | AVIF | libavif/aom via `@jsquash/avif` 2.1.1 | Apache-2.0 (libavif/aom: BSD) | 3.5 MB |
 | PNG | OxiPNG via `@jsquash/oxipng` 2.3.0, plus a median-cut colour reducer in `src/lib/quantize.js` | Apache-2.0 (OxiPNG: MIT) | 165 KB |
-| HEIC decode | [libheif-js](https://github.com/catdad-experiments/libheif-js) 1.23.5 | **LGPL-3.0** | 2 MB |
+| HEIC decode | [libheif-js](https://github.com/catdad-experiments/libheif-js) 1.23.7 | **LGPL-3.0** | 2 MB |
 | ZIP | fflate 0.8.3 | MIT | small |
 
 libheif is LGPL-3.0. It is used unmodified, as a separate file that is only downloaded when a HEIC photo needs decoding (Safari decodes HEIC itself and never loads it), and its source is at the link above. The rest of this project is MIT.
