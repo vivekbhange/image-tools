@@ -18,14 +18,21 @@ export function outName(original, format, suffix = '') {
   return `${baseName(original)}${suffix ? '-' + suffix : ''}.${ext}`;
 }
 
-/** Makes names unique within one batch: photo.jpg, photo-2.jpg, photo-3.jpg. */
+/**
+ * Makes names unique within one batch: photo.jpg, photo-2.jpg, photo-3.jpg. A number that would give a
+ * name another file already has is skipped, because the ZIP keeps only one file per name.
+ */
 export function uniqueNames(names) {
-  const seen = new Map();
+  const taken = new Set(names.map((n) => n.toLowerCase()));
+  const used = new Set();
   return names.map((n) => {
-    const k = n.toLowerCase();
-    const c = (seen.get(k) || 0) + 1;
-    seen.set(k, c);
-    return c === 1 ? n : n.replace(/(\.[^.]+)?$/, `-${c}$1`);
+    let name = n;
+    if (used.has(n.toLowerCase())) {
+      for (let c = 2; taken.has(name.toLowerCase()); c++) name = n.replace(/(\.[^.]+)?$/, `-${c}$1`);
+      taken.add(name.toLowerCase());
+    }
+    used.add(name.toLowerCase());
+    return name;
   });
 }
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: when several results had the same name, a renamed one could take the name of another file, and the ZIP then left one of them out (#1).
+
 ## 0.1.0 (2026-12-02)
 
 First release at https://img.vivekbhange.tech.

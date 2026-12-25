@@ -106,6 +106,9 @@ test('file names', () => {
   assert.equal(outName('a.png', 'webp', 'compressed'), 'a-compressed.webp');
   assert.equal(baseName('bad:/name?.jpg'), 'bad-name-');
   assert.deepEqual(uniqueNames(['a.jpg', 'a.jpg', 'b.jpg', 'A.jpg']), ['a.jpg', 'a-2.jpg', 'b.jpg', 'A-3.jpg']);
+  // A new name must not be one that another file in the batch already has, before or after it.
+  assert.deepEqual(uniqueNames(['photo.jpg', 'photo.jpg', 'photo-2.jpg']), ['photo.jpg', 'photo-3.jpg', 'photo-2.jpg']);
+  assert.deepEqual(uniqueNames(['a-2.jpg', 'a.jpg', 'a.jpg', 'a-2.jpg']), ['a-2.jpg', 'a.jpg', 'a-3.jpg', 'a-2-2.jpg']);
 });
 
 test('colour reduction keeps at most N colours', () => {
